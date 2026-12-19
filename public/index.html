@@ -172,7 +172,7 @@
             </a>
             <a href="#templates" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-gold/40 text-ink font-semibold text-sm sm:text-base hover:bg-sand transition-colors">
               <i data-lucide="layout-grid" class="w-4 h-4 text-maroon"></i>
-              <span>Explore 8+ Templates</span>
+              <span>Explore 12+ Templates</span>
             </a>
           </div>
           <div class="pt-3 flex flex-wrap gap-2 text-xs text-muted">
@@ -304,6 +304,9 @@
                     <option value="Engagement">Engagement / Ring Ceremony</option>
                     <option value="Housewarming">Griha Pravesh / Housewarming</option>
                     <option value="Baby Shower">Baby Shower / Naming</option>
+                    <option value="Reception">Reception / Walima</option>
+                    <option value="Mundan">Mundan / Naming Ceremony</option>
+                    <option value="Inauguration">Shop / Business Opening</option>
                     <option value="Festive">Festive / Puja / All Functions</option>
                   </select>
                 </div>
@@ -782,7 +785,7 @@
       { id: 'square', name: 'Square Card (1:1)', minH: 'min-h-[440px]' }
     ];
 
-    const CATEGORIES = ['All', 'Wedding', 'Birthday', 'Anniversary', 'Engagement', 'Housewarming', 'Baby Shower', 'Festive'];
+    const CATEGORIES = ['All', 'Wedding', 'Birthday', 'Anniversary', 'Engagement', 'Reception', 'Housewarming', 'Mundan', 'Baby Shower', 'Inauguration', 'Festive'];
 
     const TEMPLATES = [
       {
@@ -1085,6 +1088,151 @@
           ]
         }
       }
+,
+      {
+        id: 'reception-royal-navy',
+        name: 'Grand Wedding Reception',
+        nameHi: 'भव्य रिसेप्शन एवं प्रीतिभोज',
+        occasion: 'Reception',
+        theme: 'navy',
+        border: 'deco',
+        font: 'royal',
+        aspect: 'portrait',
+        blessing: 'With Joyful Hearts',
+        title: 'Aarav & Meera Reception',
+        subtitle: 'We warmly invite you to an evening of fine dining, music, and celebration to bless the newlyweds.',
+        date: 'Monday, 15 Feb 2027',
+        time: '7:30 PM Onwards',
+        venue: 'Grand Crystal Ballroom, Gomti Nagar',
+        host: 'Cordially: Sharma Family',
+        rsvp: 'RSVP: +91 98390 11223',
+        schedule: [
+          { name: 'Couple Entry & Photo Op', detail: '8:00 PM' },
+          { name: 'Live Music & Gala Dinner', detail: '8:30 PM' }
+        ],
+        hi: {
+          blessing: '|| शुभ आशीर्वाद समारोह ||',
+          title: 'आरव एवं मीरा रिसेप्शन',
+          subtitle: 'नवदम्पति को शुभाशीर्वाद देने हेतु आयोजित स्वागत समारोह एवं प्रीतिभोज में आप सादर आमंत्रित हैं।',
+          date: 'सोमवार, 15 फरवरी 2027',
+          time: 'सायं 7:30 बजे से',
+          venue: 'ग्रैंड क्रिस्टल बॉलरूम, गोमती नगर, लखनऊ',
+          host: 'दर्शनाभिलाषी: शर्मा परिवार',
+          rsvp: 'संपर्क: +91 98390 11223',
+          schedule: [
+            { name: 'स्वागत एवं आशीर्वाद', detail: 'रात्रि 8:00 बजे' },
+            { name: 'संगीतमय प्रीतिभोज', detail: 'रात्रि 8:30 बजे' }
+          ]
+        }
+      },
+      {
+        id: 'mundan-marigold',
+        name: 'Shubh Mundan & Naming',
+        nameHi: 'शुभ मुंडन एवं नामकरण संस्कार',
+        occasion: 'Mundan',
+        theme: 'marigold',
+        border: 'mughal',
+        font: 'royal',
+        aspect: 'portrait',
+        blessing: '|| Shri Ganeshaya Namah ||',
+        title: 'Little Aarush Mundan',
+        subtitle: 'Seek divine blessings for our little prince at his auspicious Mundan ceremony followed by family lunch.',
+        date: 'Sunday, 7 Mar 2027',
+        time: '10:30 AM Onwards',
+        venue: 'Shubham Vatika, Alambagh, Lucknow',
+        host: 'With blessings of: Grandparents & Parents',
+        rsvp: 'Contact: +91 98394 55667',
+        schedule: [
+          { name: 'Mundan & Havan Puja', detail: '10:30 AM' },
+          { name: 'Blessings & Festive Lunch', detail: '1:00 PM' }
+        ],
+        hi: {
+          blessing: '|| श्री गणेशाय नमः ||',
+          title: 'आयुष्मान आरुष मुंडन संस्कार',
+          subtitle: 'हमारे नन्हे राजकुमार के पावन मुंडन एवं नामकरण संस्कार में सपरिवार पधारकर आशीर्वाद प्रदान करें।',
+          date: 'रविवार, 7 मार्च 2027',
+          time: 'प्रातः 10:30 बजे से',
+          venue: 'शुभम वाटिका, आलमबाग, लखनऊ',
+          host: 'विनीत: दादा-दादी एवं माता-पिता',
+          rsvp: 'संपर्क: +91 98394 55667',
+          schedule: [
+            { name: 'मुंडन एवं हवन पूजन', detail: 'प्रातः 10:30 बजे' },
+            { name: 'आशीर्वाद एवं प्रीतिभोज', detail: 'दोपहर 1:00 बजे' }
+          ]
+        }
+      },
+      {
+        id: 'inauguration-emerald',
+        name: 'Grand Shop Inauguration',
+        nameHi: 'शुभ प्रतिष्ठान उद्घाटन',
+        occasion: 'Inauguration',
+        theme: 'emerald',
+        border: 'classic',
+        font: 'royal',
+        aspect: 'portrait',
+        blessing: '|| Shubh Aarambh ||',
+        title: 'Grand Opening Ceremony',
+        subtitle: 'We are delighted to invite you to the grand inauguration of our new showroom. Join us for ribbon cutting & refreshments.',
+        date: 'Wednesday, 10 Mar 2027',
+        time: '11:00 AM Onwards',
+        venue: 'Shop 14, Main Market, Hazratganj, Lucknow',
+        host: 'Warmly: Management & Team',
+        rsvp: 'Contact: +91 98395 12345',
+        schedule: [
+          { name: 'Puja & Ribbon Cutting', detail: '11:00 AM' },
+          { name: 'Showroom Tour & High Tea', detail: '12:00 PM' }
+        ],
+        hi: {
+          blessing: '|| शुभ आरंभ ||',
+          title: 'भव्य प्रतिष्ठान उद्घाटन',
+          subtitle: 'हमारे नए शोरूम के शुभ उद्घाटन समारोह में आपकी गरिमामयी उपस्थिति एवं शुभकामनाएँ सादर प्रार्थनीय हैं।',
+          date: 'बुधवार, 10 मार्च 2027',
+          time: 'प्रातः 11:00 बजे से',
+          venue: 'शॉप 14, मेन मार्केट, हज़रतगंज, लखनऊ',
+          host: 'निवेदक: समस्त प्रतिष्ठान परिवार',
+          rsvp: 'संपर्क: +91 98395 12345',
+          schedule: [
+            { name: 'पूजन एवं फीता उद्घाटन', detail: 'प्रातः 11:00 बजे' },
+            { name: 'स्वल्पाहार एवं मिलन', detail: 'दोपहर 12:00 बजे' }
+          ]
+        }
+      },
+      {
+        id: 'tilak-haldi-crimson',
+        name: 'Haldi & Tilak Celebration',
+        nameHi: 'शुभ तिलक एवं हल्दी रस्म',
+        occasion: 'Wedding',
+        theme: 'marigold',
+        border: 'floral',
+        font: 'festive',
+        aspect: 'square',
+        blessing: 'A Splash of Yellow & Joy',
+        title: 'Haldi & Tilak Ceremony',
+        subtitle: 'Dress in festive yellow and join us for dhol, floral showers, sweets, and joyous Haldi celebrations!',
+        date: 'Saturday, 13 Feb 2027',
+        time: '11:00 AM – 3:00 PM',
+        venue: 'Courtyard Garden, Gomti Nagar',
+        host: 'Hosted by: Sharma Family',
+        rsvp: 'RSVP: +91 98390 11223',
+        schedule: [
+          { name: 'Tilak & Blessings', detail: '11:00 AM' },
+          { name: 'Haldi & Phoolon Ki Holi', detail: '12:30 PM' }
+        ],
+        hi: {
+          blessing: '|| शुभ हल्दी एवं तिलक ||',
+          title: 'हल्दी एवं तिलक समारोह',
+          subtitle: 'पीले परिधानों में ढोल, फूलों की होली और मिठाइयों के साथ इस आनंदमय उत्सव में ज़रूर पधारें!',
+          date: 'शनिवार, 13 फरवरी 2027',
+          time: 'प्रातः 11:00 बजे से',
+          venue: 'कोर्टयार्ड गार्डन, गोमती नगर',
+          host: 'आमंत्रक: शर्मा परिवार',
+          rsvp: 'संपर्क: +91 98390 11223',
+          schedule: [
+            { name: 'तिलक एवं आशीर्वाद', detail: '11:00 AM' },
+            { name: 'हल्दी एवं फूलों की होली', detail: '12:30 PM' }
+          ]
+        }
+      }
     ];
 
     const PACKAGES = [
@@ -1230,6 +1378,9 @@
         Engagement: `<svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" stroke="${color}" stroke-width="1.8"><circle cx="20" cy="24" r="9"/><polygon points="20,7 25,12 20,16 15,12" fill="${color}" opacity="0.85"/></svg>`,
         Housewarming: `<svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" stroke="${color}" stroke-width="1.8"><path d="M7 20 L20 9 L33 20"/><path d="M11 17 V32 H29 V17"/><rect x="17" y="23" width="6" height="9"/></svg>`,
         'Baby Shower': `<svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" stroke="${color}" stroke-width="1.8"><polygon points="20,7 23.5,15.5 32.5,16.5 25.8,22.5 27.8,31.5 20,26.8 12.2,31.5 14.2,22.5 7.5,16.5 16.5,15.5"/></svg>`,
+        Reception: `<svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" stroke="${color}" stroke-width="1.8"><path d="M13 10 H27 L24 21 C23 24 17 24 16 21 Z"/><path d="M20 23 V32 M15 32 H25"/></svg>`,
+        Mundan: `<svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" stroke="${color}" stroke-width="1.8"><circle cx="20" cy="20" r="9"/><path d="M20 7 V11 M20 29 V33 M7 20 H11 M29 20 H33"/></svg>`,
+        Inauguration: `<svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" stroke="${color}" stroke-width="1.8"><path d="M8 16 L20 9 L32 16 V32 H8 Z"/><path d="M15 32 V22 H25 V32"/></svg>`,
         Festive: `<svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" stroke="${color}" stroke-width="1.8"><path d="M9 24 C9 30 14 33 20 33 C26 33 31 30 31 24 Z"/><path d="M20 10 C24 15 24 20 20 22 C16 20 16 15 20 10 Z" fill="${color}" opacity="0.85"/></svg>`
       };
       return icons[occasion] || icons.Festive;
