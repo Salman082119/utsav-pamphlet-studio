@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Orders — Utsav &amp; Co. Pamphlet Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-[#FAF7F2] text-[#221D1A] min-h-screen p-4 sm:p-8 font-sans">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#C59B43]/30 shadow-sm">
+      <div>
+        <h1 class="text-2xl font-bold text-[#6E1B2A]">Utsav &amp; Co. — Order Dashboard</h1>
+        <p class="text-sm text-[#665C55]">View all customer pamphlet orders stored on your server.</p>
+      </div>
+      <a href="/" class="px-4 py-2 rounded-xl bg-[#F2EAE0] text-sm font-semibold hover:bg-[#E7D19A]/50">Back to Website</a>
+    </div>
+
+    <div id="authBox" class="bg-white p-6 rounded-2xl border border-[#C59B43]/30 shadow-sm flex flex-col sm:flex-row gap-3">
+      <input id="adminKeyInput" type="password" placeholder="Enter your ADMIN_KEY from .env" class="flex-1 px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#C59B43]/40 text-sm" />
+      <button id="loadOrdersBtn" type="button" class="px-6 py-2.5 rounded-xl bg-[#6E1B2A] text-white text-sm font-semibold hover:bg-[#52121E]">Load Orders</button>
+    </div>
+
+    <div id="statusMsg" class="hidden text-sm font-medium px-4 py-3 rounded-xl"></div>
+    <div id="ordersTableWrap" class="space-y-3"></div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('loadOrdersBtn');
+    const keyInput = document.getElementById('adminKeyInput');
+    const msg = document.getElementById('statusMsg');
+    const wrap = document.getElementById('ordersTableWrap');
+
+    async function loadOrders() {
+      const key = keyInput.value.trim();
+      msg.classList.add('hidden');
+      try {
+        const res = await fetch(`/api/orders?key=${encodeURIComponent(key)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          msg.textContent = data.error || 'Unauthorized';
+          msg.className = 'text-sm font-medium px-4 py-3 rounded-xl bg-red-50 text-red-700 border border-red-200';
+          return;
+        }
+        const orders = data.orders || [];
+        if (!orders.length) {
+          wrap.innerHTML = '<div class="bg-white p-8 rounded-2xl text-center text-sm text-[#665C55] border border-[#C59B43]/25">No orders received yet.</div>';
+          return;
+        }
+        wrap.innerHTML = orders.map(o => `
+          <div class="bg-white p-5 rounded-2xl border border-[#C59B43]/25 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-[#F2EAE0] text-[#6E1B2A] text-xs font-bold">${o.id}</span>
+                <span class="text-xs font-semibold text-[#1F4E3D]">${o.status}</span>
+                <span class="text-xs text-[#665C55]">${new Date(o.createdAt).toLocaleString('en-IN')}</span>
+              </div>
+              <p class="font-bold text-base">${o.designTitle} <span class="text-xs font-normal text-[#665C55]">(${o.occasion})</span></p>
+              <p class="text-sm text-[#665C55]">${o.name} · ${o.phone} · ${o.city}</p>
+              <p class="text-xs text-[#665C55]">${o.packageName} · ${o.qtyLabel} · <strong>₹${Number(o.total).toLocaleString('en-IN')}</strong> (${o.payModeLabel}) ${o.upiRef ? '· UTR: ' + o.upiRef : ''}</p>
+              ${o.notes ? `<p class="text-xs italic text-[#665C55]">Note: ${o.notes}</p>` : ''}
+            </div>
+            <a href="https://wa.me/${String(o.phone).replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-xl bg-[#1F4E3D] text-white text-xs font-semibold text-center hover:opacity-90">WhatsApp Customer</a>
+          </div>`).join('');
+      } catch (e) {
+        msg.textContent = 'Could not reach server API.';
+        msg.className = 'text-sm font-medium px-4 py-3 rounded-xl bg-red-50 text-red-700 border border-red-200';
+      }
+    }
+
+    btn.addEventListener('click', loadOrders);
+  </script>
+</body>
+</html>
